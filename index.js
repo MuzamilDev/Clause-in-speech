@@ -1,4 +1,4 @@
-const API_KEY = "Your grok api key"; //Groq API key here
+const API_KEY = "Groq API key"; //Groq API key here
 const micBtn = document.getElementById("micBtn"); //Accessing HTML elements 
 const Pstatus = document.getElementById("status"); //status text for processing 
 const resultDiv = document.getElementById("result");
@@ -10,7 +10,7 @@ micBtn.onclick = async () => { //onlcik event happening
   if (recording) {
     recorder.stop();
     recording = false; //update reording variable 
-    micBtn.textContent = "Start Speak/Spoke";
+    micBtn.textContent = "Start Speaking";
     micBtn.classList.remove("Recording"); //class list
     Pstatus.textContent = "Processing";
     return;
@@ -57,15 +57,14 @@ async function processSpeech(blob) {
       return;
     }
 
-    Pstatus.textContent = "Finding Parts of Speech";
+    Pstatus.textContent = "Finding dependent and Independent clauses";
 
-    const prompt = `In the following sentence, wrap the words with HTML spans:
-- Nouns → <span class="noun">word</span>
-- Verbs → <span class="verb">word</span>
-- Adjectives → <span class="adj">word</span>
-- Adverbs → <span class="adverb">word</span>
+const prompt = `Analyze this sentence and identify Independent and Dependent clauses.
+Wrap them with HTML spans:
+- Dependent Clause → <span class="dependent">....</span>
+- Independent Clause → <span class="independent">....</span>
 
-Return ONLY the same sentence with these spans. Do not add any extra text.
+Return ONLY the same sentence with these spans. Do not add any extra text or explanation.
 
 Sentence: "${text}"`;
 
@@ -87,7 +86,7 @@ Sentence: "${text}"`;
 
     coloredText.innerHTML = coloredSentence;
     resultDiv.hidden = false;
-    Pstatus.textContent = "Complete and Pause for 3 sec...";
+    Pstatus.textContent = "Complete and pause for 3 sec...";
   } catch (err) {
     console.error(err);
     Pstatus.textContent = "Error Happened";
