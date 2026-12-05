@@ -1,7 +1,7 @@
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
-  background: lightgrey;
+  background: lightblue;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -10,84 +10,65 @@ body {
 .box_1 {
   background: lightgreen;
   padding: 25px;
-  border-radius: 16px;
+  border-radius: 15px;
   width: 90%;
   max-width: 520px;
   text-align: center;
-  box-shadow: 0 10px 50px rgba(0,0,0,0.2);
+  box-shadow: 0 20px 30px rgba(0,0,0,0.2);
 }
 .fa-microphone{
-margin-right: 10px;
-font-size:25px;
-color:black;
-}
-button {
-  padding: 14px 28px;
-  margin: 15px 0;
-  background: lightsalmon;
-  color: white;
-  border: none;
-  font-size: 15px;
-  border-radius: 30px;
+  margin-right:5px;
+  font-size: 30px;
+  color: black;
   cursor: pointer;
 }
-
-button.recording {
-  background: blue;
+button {
+  margin: 15px 0;
+  background: rgb(239, 66, 14);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  font-size: 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  outline: none;
 }
-
+button.recording {
+  background: lightcoral;
+}
 #status {
-  color: black;
+  color: white;
   margin: 10px 0 20px;
 }
-
 .result {
+  padding: 10px;
   text-align: left;
   margin-top: 20px;
   background: #f8f9fa;
-  padding: 18px;
+  width: 510px;
   border-radius: 12px;
 }
-
 #coloredText {
-  font-size: 20px;
+  font-size: 12px;
   line-height: 1.8;
   margin: 15px 0;
 }
-
-.noun {
-  background-color: #fff3cd;
-  padding: 2px 5px;
+.independent {
+  background-color: lightyellow; 
+  padding: 3px 6px;
   border-radius: 4px;
   font-weight: 600;
 }
-
-.verb {
-  background-color: #d4edda;
-  padding: 2px 5px;
+.dependent {
+  background-color: lightblue;
+  padding: 3px 6px;
   border-radius: 4px;
   font-weight: 600;
 }
-
-.adj {
-  background-color: #cce5ff;
-  padding: 2px 5px;
-  border-radius: 4px;
-  font-weight: 600;
-}
-
-.adverb {
-  background-color: #f8d7da;
-  padding: 2px 5px;
-  border-radius: 4px;
-  font-weight: 600;
-}
-
 .legend {
   margin-top: 18px;
-  font-size: 14px;
+  font-size: 11px;
 }
-
 .legend span {
   display: inline-block;
   margin-right: 10px;
@@ -97,7 +78,15 @@ button.recording {
 }
 @media (max-width:667px) {
   .box_1{
-    width: 40%;
+    padding: 7px;
+    width: 60%;
   }
-  
+  .result {
+  padding: 5px;
+  text-align: start;
+  margin-top: 20px;
+  background: #f8f9fa;
+  width:210px;
+  border-radius: 10px;
+}  
 }
